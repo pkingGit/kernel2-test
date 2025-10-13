@@ -85,6 +85,7 @@ enum landlock_rule_type;
 #include <linux/key.h>
 #include <linux/personality.h>
 #include <trace/syscall.h>
+#include "../project2/421queue.h"
 
 #ifdef CONFIG_ARCH_HAS_SYSCALL_WRAPPER
 /*
@@ -1381,4 +1382,9 @@ int __sys_getsockopt(int fd, int level, int optname, char __user *optval,
 		int __user *optlen);
 int __sys_setsockopt(int fd, int level, int optname, char __user *optval,
 		int optlen);
+
+asmlinkage long sys_kern_queue_init(void);
+asmlinkage long sys_kern_queue_free(void);
+asmlinkage long sys_kern_dequeue(qnode_421_t __user *dest);
+asmlinkage long sys_kern_enqueue(qnode_421_t __user *node);
 #endif
